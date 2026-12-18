@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[Your Full Name] | Class 9 Student Portfolio</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Poppins & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =========================================
+       DESIGN TOKENS & THEME VARIABLES
+       ========================================= */
+    :root {
+      --bg-primary: #070b14;
+      --bg-secondary: #0b1120;
+      --bg-card: rgba(15, 23, 42, 0.65);
+      --bg-card-hover: rgba(23, 35, 62, 0.8);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-glow: rgba(59, 130, 246, 0.45);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-blue: #3b82f6;
+      --accent-purple: #8b5cf6;
+      --accent-cyan: #06b6d4;
+      --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+      --nav-bg: rgba(7, 11, 20, 0.78);
+      --pill-bg: rgba(59, 130, 246, 0.12);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f4f7fc;
+      --bg-secondary: #e8eef8;
+      --bg-card: rgba(255, 255, 255, 0.78);
+      --bg-card-hover: rgba(255, 255, 255, 0.96);
+      --border-subtle: rgba(15, 23, 42, 0.1);
+      --border-glow: rgba(59, 130, 246, 0.5);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --shadow-card: 0 12px 32px -12px rgba(15, 23, 42, 0.12);
+      --nav-bg: rgba(244, 247, 252, 0.82);
+      --pill-bg: rgba(59, 130, 246, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+    }
+
+    /* =========================================
+       ANIMATED MESH BACKGROUND ORBS
+       ========================================= */
+    .bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(90px);
+      opacity: 0.28;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    [data-theme="light"] .orb {
+      opacity: 0.22;
+    }
+
+    .orb-1 {
+      width: 460px;
+      height: 460px;
+      background: radial-gradient(circle, var(--accent-blue), transparent 70%);
+      top: -120px;
+      left: -100px;
+    }
+
+    .orb-2 {
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, var(--accent-purple), transparent 70%);
+      top: 30%;
+      right: -120px;
+      animation-duration: 22s;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, var(--accent-cyan), transparent 70%);
+      bottom: -80px;
+      left: 25%;
+      animation-duration: 20s;
+      animation-delay: -8s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(35px, -25px) scale(1.06); }
+      100% { transform: translate(-25px, 30px) scale(0.95); }
+    }
+
+    /* Subtle grid overlay */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+    }
+
+    /* =========================================
+       PRELOADER
+       ========================================= */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: var(--bg-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-ring {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 3px solid rgba(59, 130, 246, 0.15);
+      border-top-color: var(--accent-blue);
+      border-right-color: var(--accent-purple);
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* =========================================
+       CUSTOM DESKTOP CURSOR GLOW
+       ========================================= */
+    #cursor-glow {
+      display: none;
+      position: fixed;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.11), rgba(139, 92, 246, 0.06) 40%, transparent 70%);
+      transform: translate(-50%, -50%);
+      transition: opacity 0.3s ease;
+    }
+
+    @media (pointer: fine) {
+      #cursor-glow {
+        display: block;
+      }
+    }
+
+    /* =========================================
+       GLASSMORPHIC CARDS & UTILITIES
+       ========================================= */
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--shadow-card);
+      border-radius: 1.25rem;
+      transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .glass-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-glow);
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple), var(--accent-cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 8px 24px -6px rgba(59, 130, 246, 0.5);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -6px rgba(139, 92, 246, 0.55);
+      filter: brightness(1.06);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-cyan);
+    }
+
+    /* =========================================
+       NAVBAR
+       ========================================= */
+    #navbar {
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .nav-link {
+      position: relative;
+      color: var(--text-secondary);
+      transition: color 0.25s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text-primary);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+      transition: width 0.25s ease;
+    }
+
+    .nav-link.active::after,
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* =========================================
+       HERO AVATAR & FLOATING BADGES
+       ========================================= */
+    .avatar-ring {
+      position: relative;
+      padding: 6px;
+      border-radius: 9999px;
+      background: conic-gradient(from 0deg, var(--accent-blue), var(--accent-purple), var(--accent-cyan), var(--accent-blue));
+      animation: rotateRing 10s linear infinite;
+      box-shadow: 0 0 50px -10px rgba(59, 130, 246, 0.45);
+    }
+
+    .avatar-inner {
+      border-radius: 9999px;
+      background: var(--bg-secondary);
+      overflow: hidden;
+      animation: rotateRingReverse 10s linear infinite;
+    }
+
+    @keyframes rotateRing {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes rotateRingReverse {
+      to { transform: rotate(-360deg); }
+    }
+
+    .floating-badge {
+      animation: floatBadge 4.5s ease-in-out infinite;
+    }
+
+    .floating-badge:nth-child(2) { animation-delay: -1.2s; }
+    .floating-badge:nth-child(3) { animation-delay: -2.4s; }
+    .floating-badge:nth-child(4) { animation-delay: -3.2s; }
+
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+
+    /* Typing cursor blink */
+    .typing-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1.1em;
+      background: var(--accent-cyan);
+      margin-left: 4px;
+      vertical-align: -0.15em;
+      animation: blink 0.85s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* =========================================
+       SCROLL REVEAL ANIMATION
+       ========================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================
+       SKILL LEVEL PILLS
+       ========================================= */
+    .pill-beginner {
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text-secondary);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .pill-learning {
+      background: rgba(6, 182, 212, 0.14);
+      color: #22d3ee;
+      border: 1px solid rgba(6, 182, 212, 0.3);
+    }
+
+    .pill-practising {
+      background: rgba(139, 92, 246, 0.15);
+      color: #a78bfa;
+      border: 1px solid rgba(139, 92, 246, 0.3);
+    }
+
+    .pill-comfortable {
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.32);
+    }
+
+    [data-theme="light"] .pill-learning { color: #0891b2; }
+    [data-theme="light"] .pill-practising { color: #7c3aed; }
+    [data-theme="light"] .pill-comfortable { color: #2563eb; }
+
+    /* =========================================
+       MODAL & BACK TO TOP
+       ========================================= */
+    #project-modal {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    #project-modal.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    #project-modal .modal-panel {
+      transform: scale(0.94) translateY(12px);
+      transition: transform 0.25s ease;
+    }
+
+    #project-modal.open .modal-panel {
+      transform: scale(1) translateY(0);
+    }
+
+    #back-to-top {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: all 0.3s ease;
+    }
+
+    #back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-500/30 selection:text-white">
+
+  <!-- Preloader -->
+  <div id="preloader" aria-live="polite" aria-label="Loading portfolio">
+    <div class="loader-ring"></div>
+    <p class="text-sm font-medium tracking-wide" style="color: var(--text-secondary);">Loading portfolio...</p>
+  </div>
+
+  <!-- Desktop Cursor Glow -->
+  <div id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Animated Mesh Background -->
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- =========================================
+       1. STICKY NAVIGATION BAR
+       ========================================= -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between" aria-label="Primary Navigation">
+      <!-- Brand / Name -->
+      <a href="#home" class="font-heading font-bold text-lg sm:text-xl tracking-tight flex items-center gap-2 focus:outline-none">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 via-purple-500 to-cyan-400 flex items-center justify-center text-white text-sm font-extrabold shadow-md">&lt;/&gt;</span>
+        <span data-config="name" class="truncate max-w-[160px] sm:max-w-none">[Your Full Name]</span>
+      </a>
+
+      <!-- Desktop Links -->
+      <ul class="hidden lg:flex items-center gap-6 text-sm font-medium">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About Me</a></li>
+        <li><a href="#skills" class="nav-link">My Skills</a></li>
+        <li><a href="#projects" class="nav-link">My Projects</a></li>
+        <li><a href="#achievements" class="nav-link">My Achievements</a></li>
+        <li><a href="#interests" class="nav-link">My Interests</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <!-- Right Controls: Theme Toggle & Mobile Hamburger -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="theme-toggle"
+          type="button"
+          class="p-2.5 rounded-xl glass-card flex items-center justify-center hover:scale-105 transition"
+          aria-label="Toggle Dark or Light Mode"
+          title="Toggle Theme"
+        >
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-5 h-5 text-indigo-500 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          id="menu-toggle"
+          type="button"
+          class="lg:hidden p-2.5 rounded-xl glass-card flex items-center justify-center"
+          aria-label="Toggle Navigation Menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg id="icon-menu" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="lg:hidden hidden border-t" style="border-color: var(--border-subtle); background: var(--nav-bg);">
+      <ul class="px-6 py-4 flex flex-col gap-3 text-sm font-medium">
+        <li><a href="#home" class="block py-2 nav-link mobile-nav-link">Home</a></li>
+        <li><a href="#about" class="block py-2 nav-link mobile-nav-link">About Me</a></li>
+        <li><a href="#skills" class="block py-2 nav-link mobile-nav-link">My Skills</a></li>
+        <li><a href="#projects" class="block py-2 nav-link mobile-nav-link">My Projects</a></li>
+        <li><a href="#achievements" class="block py-2 nav-link mobile-nav-link">My Achievements</a></li>
+        <li><a href="#interests" class="block py-2 nav-link mobile-nav-link">My Interests</a></li>
+        <li><a href="#contact" class="block py-2 nav-link mobile-nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================
+         2. HERO SECTION
+         ========================================= -->
+    <section id="home" class="min-h-screen pt-28 pb-16 px-4 sm:px-6 lg:px-8 flex items-center">
+      <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Text Column -->
+        <div class="lg:col-span-7 text-center lg:text-left reveal">
+          <!-- Welcome Pill -->
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium mb-6 glass-card">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+            <span>Hey there! Welcome to my portfolio.</span>
+          </div>
+
+          <!-- Large Gradient Name -->
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-4">
+            <span class="text-gradient" data-config="name">[Your Full Name]</span>
+          </h1>
+
+          <!-- Headline -->
+          <p class="text-base sm:text-lg font-semibold mb-3" style="color: var(--text-primary);">
+            Class <span data-config="studentClass">9</span> Student <span class="text-blue-400 mx-1">|</span>
+            Curious Learner <span class="text-purple-400 mx-1">|</span>
+            Future Innovator
+          </p>
+
+          <!-- Typing Animation Line -->
+          <p class="text-xl sm:text-2xl font-heading font-bold mb-6 min-h-[2rem]" style="color: var(--text-secondary);">
+            I am a <span id="typing-text" class="text-gradient"></span><span class="typing-cursor" aria-hidden="true"></span>
+          </p>
+
+          <!-- Short Intro -->
+          <p class="text-sm sm:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed mb-8" style="color: var(--text-secondary);">
+            I'm a Class 9 student who loves exploring technology, learning new digital skills, solving curious problems, and turning creative ideas into real projects—one step at a time.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-8">
+            <a href="#projects" class="btn-primary w-full sm:w-auto px-7 py-3.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2">
+              <span>Explore My Work</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="btn-secondary w-full sm:w-auto px-7 py-3.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2">
+              <span>Get In Touch</span>
+            </a>
+          </div>
+
+          <!-- Quote Badge -->
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm italic glass-card" style="color: var(--text-secondary);">
+            <span>“</span><span data-config="quote">Learning today, building tomorrow.</span><span>”</span>
+          </div>
+        </div>
+
+        <!-- Right Visual Column: Avatar & Floating Badges -->
+        <div class="lg:col-span-5 flex justify-center reveal">
+          <div class="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center">
+            <!-- Glowing Animated Ring + Profile Placeholder -->
+            <div class="avatar-ring w-56 h-56 sm:w-72 sm:h-72">
+              <div class="avatar-inner w-full h-full flex flex-col items-center justify-center text-center p-4">
+                <!-- Placeholder SVG Illustration (replace with <img> to add your photo) -->
+                <svg class="w-24 h-24 sm:w-28 sm:h-28 text-blue-400/90 mb-2" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Profile picture placeholder">
+                  <circle cx="60" cy="44" r="22" fill="url(#avatarGrad)" />
+                  <path d="M22 102c0-20 17-34 38-34s38 14 38 34" fill="url(#avatarGrad)" opacity="0.85" />
+                  <defs>
+                    <linearGradient id="avatarGrad" x1="20" y1="20" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#3b82f6" />
+                      <stop offset="0.5" stop-color="#8b5cf6" />
+                      <stop offset="1" stop-color="#06b6d4" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <span class="text-xs font-medium px-3 py-1 rounded-full" style="background: var(--pill-bg); color: var(--accent-cyan);">
+                  Your Photo Here
+                </span>
+              </div>
+            </div>
+
+            <!-- Floating Badge: Coding -->
+            <div class="floating-badge absolute -top-2 -left-2 sm:top-2 sm:-left-6 glass-card px-3.5 py-2 rounded-xl flex items-center gap-2 text-xs font-semibold shadow-lg">
+              <span class="text-blue-400 font-mono font-bold">&lt;/&gt;</span>
+              <span>Coding</span>
+            </div>
+
+            <!-- Floating Badge: Science -->
+            <div class="floating-badge absolute top-6 -right-4 sm:-right-8 glass-card px-3.5 py-2 rounded-xl flex items-center gap-2 text-xs font-semibold shadow-lg">
+              <span aria-hidden="true">⚛️</span>
+              <span>Science</span>
+            </div>
+
+            <!-- Floating Badge: Books -->
+            <div class="floating-badge absolute bottom-6 -left-4 sm:-left-8 glass-card px-3.5 py-2 rounded-xl flex items-center gap-2 text-xs font-semibold shadow-lg">
+              <span aria-hidden="true">📚</span>
+              <span>Books</span>
+            </div>
+
+            <!-- Floating Badge: Creativity -->
+            <div class="floating-badge absolute -bottom-2 right-0 sm:bottom-2 sm:-right-4 glass-card px-3.5 py-2 rounded-xl flex items-center gap-2 text-xs font-semibold shadow-lg">
+              <span aria-hidden="true">✨</span>
+              <span>Creativity</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         3. ABOUT ME SECTION
+         ========================================= -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <p class="text-xs font-bold uppercase tracking-widest text-cyan-400 mb-2">Get to know me</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold mb-3">About <span class="text-gradient">Me</span></h2>
+          <p class="text-sm sm:text-base" style="color: var(--text-secondary);">
+            A little glimpse into my school life, curiosity, and what excites me about the future.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Story / Intro -->
+          <div class="lg:col-span-7 glass-card p-6 sm:p-8 reveal">
+            <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+              <span class="w-8 h-8 rounded-lg bg-blue-500/15 text-blue-400 flex items-center justify-center text-sm">👋</span>
+              Hi, I'm <span data-config="name" class="text-gradient">[Your Full Name]</span>
+            </h3>
+            <div class="space-y-4 text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">
+              <p>
+                I am currently a <strong>Class <span data-config="studentClass">9</span> student</strong> at <strong data-config="school">[Your School Name]</strong>. I genuinely enjoy learning how things work—whether it's solving a tricky math puzzle, understanding a science concept, or experimenting with code on my computer.
+              </p>
+              <p>
+                My favourite subject is <strong data-config="favoriteSubject">[Science/Mathematics/Computer Science]</strong> because it encourages me to ask "why?" and think logically. Outside of textbooks, I love exploring technology, reading interesting books, and finding creative ways to present ideas.
+              </p>
+              <p>
+                I'm inspired by people who use curiosity and creativity to build helpful things for the world. Looking ahead, my dream is to grow towards <strong data-config="careerGoal">[Your Dream Career]</strong>, while enjoying every step of my school journey and learning something new every single day.
+              </p>
+            </div>
+          </div>
+
+          <!-- Compact Info Card -->
+          <div class="lg:col-span-5 glass-card p-6 sm:p-8 reveal">
+            <h3 class="text-lg font-bold mb-5 flex items-center gap-2">
+              <span class="w-8 h-8 rounded-lg bg-purple-500/15 text-purple-400 flex items-center justify-center text-sm">🪪</span>
+              Quick Info
+            </h3>
+            <dl class="divide-y text-sm" style="--tw-divide-opacity: 1; border-color: var(--border-subtle);">
+              <div class="py-2.5 flex justify-between gap-4">
+                <dt style="color: var(--text-muted);">Name</dt>
+                <dd class="font-medium text-right" data-config="name">[Your Full Name]</dd>
+              </div>
+              <div class="py-2.5 flex justify-between gap-4" style="border-color: var(--border-subtle);">
+                <dt style="color: var(--text-muted);">Current Class</dt>
+                <dd class="font-medium text-right" data-config="studentClass">9</dd>
+              </div>
+              <div class="py-2.5 flex justify-between gap-4" style="border-color: var(--border-subtle);">
+                <dt style="color: var(--text-muted);">School</dt>
+                <dd class="font-medium text-right" data-config="school">[Your School Name]</dd>
+              </div>
+              <div class="py-2.5 flex justify-between gap-4" style="border-color: var(--border-subtle);">
+                <dt style="color: var(--text-muted);">Location</dt>
+                <dd class="font-medium text-right" data-config="location">[Your City, State]</dd>
+              </div>
+              <div class="py-2.5 flex justify-between gap-4" style="border-color: var(--border-subtle);">
+                <dt style="color: var(--text-muted);">Age</dt>
+                <dd class="font-medium text-right" data-config="age">[Your Age]</dd>
+              </div>
+              <div class="py-2.5 flex justify-between gap-4" style="border-color: var(--border-subtle);">
+                <dt style="color: var(--text-muted);">Education Level</dt>
+                <dd class="font-medium text-right">School Student</dd>
+              </div>
+              <div class="py-2.5 flex justify-between gap-4" style="border-color: var(--border-subtle);">
+                <dt style="color: var(--text-muted);">Learning Status</dt>
+                <dd class="font-medium text-right text-cyan-400">Always Learning</dd>
+              </div>
+              <div class="py-2.5 flex justify-between gap-4" style="border-color: var(--border-subtle);">
+                <dt style="color: var(--text-muted);">Main Interest</dt>
+                <dd class="font-medium text-right">Technology & Creativity</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         4. MY SKILLS SECTION
+         ========================================= -->
+    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <p class="text-xs font-bold uppercase tracking-widest text-purple-400 mb-2">What I'm Learning</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold mb-3">My <span class="text-gradient">Skills</span></h2>
+          <p class="text-sm sm:text-base" style="color: var(--text-secondary);">
+            Honest, beginner-friendly labels that reflect where I am right now on my learning journey—no fake percentages.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Academic Skills -->
+          <div class="glass-card p-6 sm:p-7 reveal">
+            <h3 class="text-lg font-bold mb-5 flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center">📐</span>
+              Academic Skills
+            </h3>
+            <ul class="space-y-3 text-sm">
+              <li class="flex items-center justify-between gap-3"><span>Mathematics</span><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold pill-practising">Practising</span></li>
+              <li class="flex items-center justify-between gap-3"><span>Science</span><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold pill-comfortable">Comfortable</span></li>
+              <li class="flex items-center justify-between gap-3"><span>English</span><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold pill-comfortable">Comfortable</span></li>
+              <li class="flex items-center justify-between gap-3"><span>Logical Reasoning</span><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold pill-learning">Learning</span></li>
+            </ul>
+          </div>
+
+          <!-- Technical Skills -->
+          <div class="glass-card p-6 sm:p-7 reveal">
+            <h3 class="text-lg font-bold mb-5 flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center">💻</span>
+              Technical Skills
+            </h3>
+            <ul class="space-y-3 text-sm">
+              <li class="flex items-center justify-between gap-3"><span>HTML</span><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold pill-practising">Practising</span></li>
+              <li class="flex items-center justify-between gap-3"><span>CSS</span><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold pill-learning">Learning</span></li>
+              <li class="flex items-center justify-between gap-3"><span>JavaScript</span><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold pill-beginner">Beginner</span></li>
+              <li class="flex items-center justify-between gap-3"><span>Python (Optional)</span><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold pill-beginner">Beginner</span></li>
+              <li class="flex items-center justify-between gap-3"><span>Basic Computer Knowledge</span><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold pill-comfortable">Comfortable</span></li>
+            </ul>
+          </div>
+
+          <!-- Creative Skills -->
+          <div class="glass-card p-6 sm:p-7 reveal">
+            <h3 class="text-lg font-bold mb-5 flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center">🎨</span>
+              Creative Skills
+            </h3>
+            <ul class="space-y-3 text-sm">
+              <li class="flex items-center justify-between gap-3"><span>Creative Thinking</span><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold pill-practising">Practising</span></li>
+              <li class="flex items-center justify-between gap-3"><span>Problem Solving</span><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold pill-learning">Learning</span></li>
+              <li class="flex items-center justify-between gap-3"><span>Presentation Making</span><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold pill-comfortable">Comfortable</span></li>
+              <li class="flex items-center justify-between gap-3"><span>Research</span><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold pill-practising">Practising</span></li>
+              <li class="flex items-center justify-between gap-3"><span>Idea Generation</span><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold pill-practising">Practising</span></li>
+            </ul>
+          </div>
+
+          <!-- Personal Skills -->
+          <div class="glass-card p-6 sm:p-7 reveal">
+            <h3 class="text-lg font-bold mb-5 flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">🌱</span>
+              Personal Skills
+            </h3>
+            <ul class="space-y-3 text-sm">
+              <li class="flex items-center justify-between gap-3"><span>Time Management</span><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold pill-practising">Practising</span></li>
+              <li class="flex items-center justify-between gap-3"><span>Communication</span><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold pill-practising">Practising</span></li>
+              <li class="flex items-center justify-between gap-3"><span>Teamwork</span><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold pill-comfortable">Comfortable</span></li>
+              <li class="flex items-center justify-between gap-3"><span>Curiosity</span><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold pill-comfortable">Comfortable</span></li>
+              <li class="flex items-center justify-between gap-3"><span>Self-Learning</span><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold pill-learning">Learning</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         5. MY PROJECTS SECTION
+         ========================================= -->
+    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <p class="text-xs font-bold uppercase tracking-widest text-blue-400 mb-2">Showcase</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold mb-3">My <span class="text-gradient">Projects</span></h2>
+          <p class="text-sm sm:text-base" style="color: var(--text-secondary);">
+            A collection of student projects and editable templates. Click “View Details” to learn more about each one.
+          </p>
+        </div>
+
+        <div id="projects-grid" class="grid sm:grid-cols-2 gap-6">
+          <!-- Projects are rendered dynamically from SITE_CONFIG.projects -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         6. ACHIEVEMENTS & CERTIFICATES SECTION
+         ========================================= -->
+    <section id="achievements" class="py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <p class="text-xs font-bold uppercase tracking-widest text-cyan-400 mb-2">Milestones</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold mb-3">Achievements & <span class="text-gradient">Certificates</span></h2>
+          <p class="text-sm sm:text-base" style="color: var(--text-secondary);">
+            A space ready for academic awards, school competitions, Olympiads, certificates, coding, sports, and art & cultural activities.
+          </p>
+        </div>
+
+        <!-- Empty-State Card -->
+        <div class="glass-card p-8 sm:p-10 text-center reveal">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-blue-500/20 to-purple-500/20 border border-blue-500/25 flex items-center justify-center text-3xl">
+            🏆
+          </div>
+          <h3 class="text-xl font-bold mb-2">No Achievements Added Yet</h3>
+          <p class="text-sm sm:text-base max-w-lg mx-auto mb-6" style="color: var(--text-secondary);">
+            Every great journey starts somewhere! Add your real school awards, Olympiad participations, certificates, or sports milestones by editing the <code class="px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-400 text-xs">SITE_CONFIG</code> section in the code.
+          </p>
+          <button
+            id="toggle-sample-achievement"
+            type="button"
+            class="btn-secondary px-5 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center gap-2"
+            aria-expanded="false"
+          >
+            <span id="sample-btn-text">+ Preview Sample Entry</span>
+          </button>
+
+          <!-- Hidden Sample Timeline Preview -->
+          <div id="sample-achievement-box" class="hidden mt-8 text-left border-t pt-6" style="border-color: var(--border-subtle);">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-400 border border-amber-500/30 mb-4">
+              ⚠️ Example Template Only — Not a Real Achievement
+            </div>
+            <div class="relative pl-6 border-l-2 border-blue-500/40 space-y-6">
+              <div class="relative">
+                <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 absolute -left-[31px] top-1 ring-4 ring-blue-500/20"></span>
+                <p class="text-xs font-semibold text-cyan-400 uppercase tracking-wider">[Year / Month]</p>
+                <h4 class="font-bold text-base mt-0.5">[Achievement Title — e.g., School Science Exhibition]</h4>
+                <p class="text-sm mt-1" style="color: var(--text-secondary);">
+                  [Short description of what you participated in, created, or learned during this activity.]
+                </p>
+                <span class="inline-block mt-2 text-xs px-2.5 py-0.5 rounded-full" style="background: var(--pill-bg); color: var(--accent-blue);">
+                  Category: Science / Academics
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         7. MY INTERESTS & HOBBIES SECTION
+         ========================================= -->
+    <section id="interests" class="py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <p class="text-xs font-bold uppercase tracking-widest text-purple-400 mb-2">Beyond Textbooks</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold mb-3">My Interests & <span class="text-gradient">Hobbies</span></h2>
+          <p class="text-sm sm:text-base" style="color: var(--text-secondary);">
+            Things that keep me curious, creative, and energized outside of regular classes.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="glass-card p-6 hover:-translate-y-1.5 reveal">
+            <div class="text-3xl mb-3">📚</div>
+            <h3 class="font-bold text-base mb-1.5">Reading Books</h3>
+            <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">Discovering new ideas, stories, and perspectives through books.</p>
+          </div>
+          <div class="glass-card p-6 hover:-translate-y-1.5 reveal">
+            <div class="text-3xl mb-3">🚀</div>
+            <h3 class="font-bold text-base mb-1.5">Exploring Technology</h3>
+            <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">Learning how modern apps, gadgets, and the internet work.</p>
+          </div>
+          <div class="glass-card p-6 hover:-translate-y-1.5 reveal">
+            <div class="text-3xl mb-3">💻</div>
+            <h3 class="font-bold text-base mb-1.5">Coding</h3>
+            <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">Building simple web pages and experimenting with logic.</p>
+          </div>
+          <div class="glass-card p-6 hover:-translate-y-1.5 reveal">
+            <div class="text-3xl mb-3">⚽</div>
+            <h3 class="font-bold text-base mb-1.5">Playing Sports</h3>
+            <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">Staying active, having fun, and learning teamwork on the field.</p>
+          </div>
+          <div class="glass-card p-6 hover:-translate-y-1.5 reveal">
+            <div class="text-3xl mb-3">🎨</div>
+            <h3 class="font-bold text-base mb-1.5">Drawing & Designing</h3>
+            <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">Expressing ideas visually through sketches, slides, and layouts.</p>
+          </div>
+          <div class="glass-card p-6 hover:-translate-y-1.5 reveal">
+            <div class="text-3xl mb-3">🎧</div>
+            <h3 class="font-bold text-base mb-1.5">Listening to Music</h3>
+            <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">Relaxing and finding focus while studying or being creative.</p>
+          </div>
+          <div class="glass-card p-6 hover:-translate-y-1.5 reveal">
+            <div class="text-3xl mb-3">🔬</div>
+            <h3 class="font-bold text-base mb-1.5">Science Experiments</h3>
+            <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">Testing hypotheses and seeing textbook concepts come alive.</p>
+          </div>
+          <div class="glass-card p-6 hover:-translate-y-1.5 reveal">
+            <div class="text-3xl mb-3">✨</div>
+            <h3 class="font-bold text-base mb-1.5">Learning New Things</h3>
+            <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">Staying curious and picking up useful skills every week.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         8. MY LEARNING JOURNEY SECTION
+         ========================================= -->
+    <section id="journey" class="py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <p class="text-xs font-bold uppercase tracking-widest text-blue-400 mb-2">Timeline (Editable Examples)</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold mb-3">My Learning <span class="text-gradient">Journey</span></h2>
+          <p class="text-sm sm:text-base" style="color: var(--text-secondary);">
+            A growing timeline you can update as you move through school and explore new interests.
+          </p>
+        </div>
+
+        <div class="relative pl-8 sm:pl-10 border-l-2 border-blue-500/35 space-y-8 reveal">
+          <div class="relative glass-card p-6">
+            <span class="w-4 h-4 rounded-full bg-blue-500 absolute -left-[41px] sm:-left-[49px] top-6 ring-4 ring-blue-500/20"></span>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Class 6–7 • Example Entry</span>
+            <h3 class="text-lg font-bold mt-1">Exploring Different Subjects</h3>
+            <p class="text-sm mt-1.5" style="color: var(--text-secondary);">
+              Exploring different subjects and discovering my interests across school life, books, and creative activities.
+            </p>
+          </div>
+
+          <div class="relative glass-card p-6">
+            <span class="w-4 h-4 rounded-full bg-purple-500 absolute -left-[41px] sm:-left-[49px] top-6 ring-4 ring-purple-500/20"></span>
+            <span class="text-xs font-bold uppercase tracking-wider text-purple-400">Class 8 • Example Entry</span>
+            <h3 class="text-lg font-bold mt-1">Discovering Technology</h3>
+            <p class="text-sm mt-1.5" style="color: var(--text-secondary);">
+              Developing curiosity about technology, computers, and how websites and digital tools are built.
+            </p>
+          </div>
+
+          <div class="relative glass-card p-6">
+            <span class="w-4 h-4 rounded-full bg-cyan-400 absolute -left-[41px] sm:-left-[49px] top-6 ring-4 ring-cyan-400/20"></span>
+            <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Class 9 • Current Stage</span>
+            <h3 class="text-lg font-bold mt-1">Building Digital Skills</h3>
+            <p class="text-sm mt-1.5" style="color: var(--text-secondary);">
+              Learning new digital skills, practising coding basics, and creating personal projects like this portfolio.
+            </p>
+          </div>
+
+          <div class="relative glass-card p-6">
+            <span class="w-4 h-4 rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 absolute -left-[41px] sm:-left-[49px] top-6 ring-4 ring-blue-500/20"></span>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Future • Looking Ahead</span>
+            <h3 class="text-lg font-bold mt-1">Growing & Creating</h3>
+            <p class="text-sm mt-1.5" style="color: var(--text-secondary);">
+              Improving my knowledge, building more projects, and exploring new opportunities as I work toward <span data-config="careerGoal">[Your Dream Career]</span>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         9. CONTACT SECTION
+         ========================================= -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <p class="text-xs font-bold uppercase tracking-widest text-cyan-400 mb-2">Say Hello</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold mb-3">Let's <span class="text-gradient">Connect!</span></h2>
+          <p class="text-sm sm:text-base" style="color: var(--text-secondary);">
+            Want to talk about school projects, tech, books, or creative ideas? Feel free to reach out!
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Contact Info Cards -->
+          <div class="lg:col-span-5 space-y-4 reveal">
+            <div class="glass-card p-5 flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center text-xl">✉️</div>
+              <div class="min-w-0">
+                <p class="text-xs" style="color: var(--text-muted);">Email</p>
+                <p class="text-sm font-semibold truncate" data-config="email">[Your Email]</p>
+              </div>
+            </div>
+
+            <div class="glass-card p-5 flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-xl">🐙</div>
+              <div class="min-w-0">
+                <p class="text-xs" style="color: var(--text-muted);">GitHub (Optional)</p>
+                <p class="text-sm font-semibold truncate" data-config="github">[Add GitHub Link Here]</p>
+              </div>
+            </div>
+
+            <div class="glass-card p-5 flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-xl">💼</div>
+              <div class="min-w-0">
+                <p class="text-xs" style="color: var(--text-muted);">LinkedIn (Optional)</p>
+                <p class="text-sm font-semibold truncate" data-config="linkedin">[Add LinkedIn Link Here]</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Demo Contact Form -->
+          <div class="lg:col-span-7 glass-card p-6 sm:p-8 reveal">
+            <div class="mb-5 p-3 rounded-xl text-xs sm:text-sm bg-blue-500/10 border border-blue-500/25" style="color: var(--text-secondary);">
+              <strong class="text-blue-400">Note:</strong> This contact form is a <strong>frontend demonstration</strong>. No backend is connected, so submitting it will validate your input and show a preview confirmation without actually sending an email.
+            </div>
+
+            <form id="contact-form" class="space-y-4" novalidate>
+              <div>
+                <label for="contact-name" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Your Name</label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  required
+                  placeholder="Enter your name"
+                  class="w-full px-4 py-3 rounded-xl text-sm outline-none border transition focus:border-blue-500"
+                  style="background: var(--bg-secondary); border-color: var(--border-subtle); color: var(--text-primary);"
+                />
+              </div>
+              <div>
+                <label for="contact-email" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Your Email</label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  required
+                  placeholder="you@example.com"
+                  class="w-full px-4 py-3 rounded-xl text-sm outline-none border transition focus:border-blue-500"
+                  style="background: var(--bg-secondary); border-color: var(--border-subtle); color: var(--text-primary);"
+                />
+              </div>
+              <div>
+                <label for="contact-message" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Message</label>
+                <textarea
+                  id="contact-message"
+                  rows="4"
+                  required
+                  placeholder="Write your message here..."
+                  class="w-full px-4 py-3 rounded-xl text-sm outline-none border transition focus:border-blue-500 resize-none"
+                  style="background: var(--bg-secondary); border-color: var(--border-subtle); color: var(--text-primary);"
+                ></textarea>
+              </div>
+              <button type="submit" class="btn-primary w-full sm:w-auto px-7 py-3 rounded-xl font-semibold text-sm">
+                Send Message
+              </button>
+              <p id="form-feedback" class="text-sm font-medium hidden mt-2" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================
+       10. FOOTER
+       ========================================= -->
+  <footer class="border-t py-10 px-4 sm:px-6 lg:px-8 mt-8" style="border-color: var(--border-subtle); background: var(--nav-bg);">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div>
+        <p class="font-heading font-bold text-lg text-gradient" data-config="name">[Your Full Name]</p>
+        <p class="text-xs mt-1" style="color: var(--text-secondary);">“<span data-config="quote">Learning today, building tomorrow.</span>”</p>
+      </div>
+
+      <nav class="flex flex-wrap justify-center gap-5 text-xs font-medium" aria-label="Footer Navigation">
+        <a href="#home" class="hover:text-blue-400 transition">Home</a>
+        <a href="#about" class="hover:text-blue-400 transition">About</a>
+        <a href="#skills" class="hover:text-blue-400 transition">Skills</a>
+        <a href="#projects" class="hover:text-blue-400 transition">Projects</a>
+        <a href="#contact" class="hover:text-blue-400 transition">Contact</a>
+      </nav>
+
+      <div class="text-xs" style="color: var(--text-muted);">
+        <p>&copy; <span id="current-year">2026</span> <span data-config="name">[Your Full Name]</span>. All rights reserved.</p>
+        <p class="mt-1">Made with curiosity and creativity.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Floating Button -->
+  <button
+    id="back-to-top"
+    type="button"
+    aria-label="Back to top"
+    class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-xl btn-primary flex items-center justify-center shadow-xl"
+  >
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"></path>
+    </svg>
+  </button>
+
+  <!-- Project Detail Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel glass-card max-w-lg w-full p-6 sm:p-8 relative">
+      <button
+        id="modal-close"
+        type="button"
+        aria-label="Close modal"
+        class="absolute top-4 right-4 p-2 rounded-lg hover:bg-blue-500/15 transition"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-500/25 mb-3">
+        Editable Student Project Template
+      </span>
+      <h3 id="modal-title" class="text-2xl font-bold mb-2">Project Title</h3>
+      <p id="modal-desc" class="text-sm leading-relaxed mb-4" style="color: var(--text-secondary);">Project description goes here.</p>
+      <div id="modal-tags" class="flex flex-wrap gap-2 mb-5"></div>
+      <div class="p-3.5 rounded-xl text-xs" style="background: var(--bg-secondary); border: 1px solid var(--border-subtle); color: var(--text-secondary);">
+        <strong>How to update:</strong> Edit this project's title, description, tags, and live link inside the <code class="text-blue-400">SITE_CONFIG.projects</code> list at the bottom of <code class="text-blue-400">index.html</code>.
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       JAVASCRIPT: EASY CONFIG & INTERACTIVITY
+       ========================================= -->
+  <script>
+    /**
+     * EASY-TO-EDIT CONFIGURATION
+     * Change your personal details here and the whole website updates automatically!
+     */
+    const SITE_CONFIG = {
+      name: '[Your Full Name]',
+      studentClass: '9',
+      school: '[Your School Name]',
+      location: '[Your City, State]',
+      age: '[Your Age]',
+      email: '[Your Email]',
+      favoriteSubject: '[Science/Mathematics/Computer Science]',
+      careerGoal: '[Your Dream Career]',
+      quote: 'Learning today, building tomorrow.',
+      github: '[Add GitHub Link Here]',
+      linkedin: '[Add LinkedIn Link Here]',
+      typingWords: [
+        'Student',
+        'Aspiring Developer',
+        'Creative Thinker',
+        'Curious Learner',
+        'Future Innovator'
+      ],
+      projects: [
+        {
+          title: 'Personal Portfolio Website',
+          description: 'My own website to showcase my personality, interests and learning journey.',
+          tags: ['HTML', 'CSS', 'JavaScript'],
+          gradient: 'from-blue-500/25 via-purple-500/20 to-cyan-500/25',
+          icon: '🌐',
+          status: 'Editable Template'
+        },
+        {
+          title: 'School Science Project',
+          description: 'A project demonstrating my understanding of scientific concepts.',
+          tags: ['Science', 'Research', 'Presentation'],
+          gradient: 'from-cyan-500/25 via-blue-500/20 to-emerald-500/25',
+          icon: '⚛️',
+          status: 'Editable Template'
+        },
+        {
+          title: 'Creative Presentation',
+          description: 'A presentation created for a school assignment.',
+          tags: ['Slides', 'Design', 'Storytelling'],
+          gradient: 'from-purple-500/25 via-pink-500/20 to-blue-500/25',
+          icon: '📊',
+          status: 'Editable Template'
+        },
+        {
+          title: 'Mini Coding Project',
+          description: 'A small coding experiment built while learning programming.',
+          tags: ['HTML', 'CSS', 'JavaScript / Python'],
+          gradient: 'from-indigo-500/25 via-cyan-500/20 to-blue-500/25',
+          icon: '💻',
+          status: 'Editable Template'
+        }
+      ]
+    };
+
+    // 1. Apply SITE_CONFIG to DOM elements
+    function applySiteConfig() {
+      document.title = `${SITE_CONFIG.name} | Class ${SITE_CONFIG.studentClass} Student Portfolio`;
+      document.querySelectorAll('[data-config]').forEach(el => {
+        const key = el.getAttribute('data-config');
+        if (SITE_CONFIG[key]) {
+          el.textContent = SITE_CONFIG[key];
+        }
+      });
+
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // Render project cards
+      const grid = document.getElementById('projects-grid');
+      if (grid) {
+        grid.innerHTML = SITE_CONFIG.projects.map((project, index) => `
+          <article class="glass-card overflow-hidden flex flex-col reveal group">
+            <div class="h-44 sm:h-48 bg-gradient-to-br ${project.gradient} flex flex-col items-center justify-center relative border-b" style="border-color: var(--border-subtle);">
+              <span class="text-5xl transform group-hover:scale-110 transition duration-300" aria-hidden="true">${project.icon}</span>
+              <span class="mt-2 text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full glass-card" style="color: var(--text-secondary);">
+                ${project.status}
+              </span>
+            </div>
+            <div class="p-6 flex flex-col flex-grow">
+              <h3 class="text-xl font-bold mb-2">${project.title}</h3>
+              <p class="text-sm mb-4 flex-grow" style="color: var(--text-secondary);">${project.description}</p>
+              <div class="flex flex-wrap gap-2 mb-5">
+                ${project.tags.map(tag => `
+                  <span class="text-xs font-medium px-2.5 py-1 rounded-lg" style="background: var(--pill-bg); color: var(--accent-blue);">${tag}</span>
+                `).join('')}
+              </div>
+              <div class="flex items-center gap-3">
+                <button
+                  type="button"
+                  data-project-index="${index}"
+                  class="open-modal-btn btn-primary px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold"
+                >
+                  View Details
+                </button>
+                <button
+                  type="button"
+                  disabled
+                  title="Add your real GitHub repository URL in SITE_CONFIG"
+                  class="btn-secondary px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold opacity-60 cursor-not-allowed"
+                >
+                  GitHub (Editable)
+                </button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+    }
+
+    // 2. Dark / Light Theme Toggle (Persistent via localStorage)
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('theme-toggle');
+    const iconSun = document.getElementById('icon-sun');
+    const iconMoon = document.getElementById('icon-moon');
+
+    function setTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      localStorage.setItem('student-portfolio-theme', theme);
+      if (theme === 'light') {
+        iconSun.classList.add('hidden');
+        iconMoon.classList.remove('hidden');
+      } else {
+        iconSun.classList.remove('hidden');
+        iconMoon.classList.add('hidden');
+      }
+    }
+
+    const savedTheme = localStorage.getItem('student-portfolio-theme') || 'dark';
+    setTheme(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const current = htmlEl.getAttribute('data-theme');
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    // 3. Mobile Hamburger Menu
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconMenu = document.getElementById('icon-menu');
+    const iconClose = document.getElementById('icon-close');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      iconMenu.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+      menuToggle.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconMenu.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // 4. Typing Animation in Hero
+    const typingEl = document.getElementById('typing-text');
+    let wordIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+
+    function typeLoop() {
+      const currentWord = SITE_CONFIG.typingWords[wordIdx];
+      if (!isDeleting) {
+        typingEl.textContent = currentWord.substring(0, charIdx + 1);
+        charIdx++;
+        if (charIdx === currentWord.length) {
+          isDeleting = true;
+          setTimeout(typeLoop, 1600);
+          return;
+        }
+      } else {
+        typingEl.textContent = currentWord.substring(0, charIdx - 1);
+        charIdx--;
+        if (charIdx === 0) {
+          isDeleting = false;
+          wordIdx = (wordIdx + 1) % SITE_CONFIG.typingWords.length;
+        }
+      }
+      setTimeout(typeLoop, isDeleting ? 50 : 95);
+    }
+
+    // 5. Scroll Reveal (IntersectionObserver) & Active Nav Indicator
+    function initObservers() {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('header nav .nav-link:not(.mobile-nav-link)');
+
+      window.addEventListener('scroll', () => {
+        let current = 'home';
+        const scrollPos = window.scrollY + 140;
+        sections.forEach(section => {
+          if (scrollPos >= section.offsetTop) {
+            current = section.getAttribute('id');
+          }
+        });
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${current}`) {
+            link.classList.add('active');
+          }
+        });
+
+        // Back to top button visibility
+        const backToTop = document.getElementById('back-to-top');
+        if (window.scrollY > 400) {
+          backToTop.classList.add('show');
+        } else {
+          backToTop.classList.remove('show');
+        }
+      }, { passive: true });
+    }
+
+    // 6. Back to Top
+    document.getElementById('back-to-top').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // 7. Custom Desktop Cursor Glow (pointer: fine only)
+    const cursorGlow = document.getElementById('cursor-glow');
+    if (window.matchMedia('(pointer: fine)').matches && cursorGlow) {
+      window.addEventListener('mousemove', (e) => {
+        cursorGlow.style.left = `${e.clientX}px`;
+        cursorGlow.style.top = `${e.clientY}px`;
+      }, { passive: true });
+    }
+
+    // 8. Project Detail Modal
+    const modal = document.getElementById('project-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDesc = document.getElementById('modal-desc');
+    const modalTags = document.getElementById('modal-tags');
+    const modalClose = document.getElementById('modal-close');
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.open-modal-btn');
+      if (btn) {
+        const idx = Number(btn.getAttribute('data-project-index'));
+        const project = SITE_CONFIG.projects[idx];
+        if (!project) return;
+        modalTitle.textContent = project.title;
+        modalDesc.textContent = project.description;
+        modalTags.innerHTML = project.tags.map(tag => `
+          <span class="text-xs font-medium px-2.5 py-1 rounded-lg" style="background: var(--pill-bg); color: var(--accent-blue);">${tag}</span>
+        `).join('');
+        modal.classList.add('open');
+      }
+    });
+
+    function closeModal() {
+      modal.classList.remove('open');
+    }
+
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+
+    // 9. Sample Achievement Preview Toggle
+    const toggleSampleBtn = document.getElementById('toggle-sample-achievement');
+    const sampleBox = document.getElementById('sample-achievement-box');
+    const sampleBtnText = document.getElementById('sample-btn-text');
+
+    toggleSampleBtn.addEventListener('click', () => {
+      const isHidden = sampleBox.classList.contains('hidden');
+      sampleBox.classList.toggle('hidden');
+      toggleSampleBtn.setAttribute('aria-expanded', String(isHidden));
+      sampleBtnText.textContent = isHidden ? '− Hide Sample Entry' : '+ Preview Sample Entry';
+    });
+
+    // 10. Frontend Contact Form Validation & Demo Notice
+    const contactForm = document.getElementById('contact-form');
+    const formFeedback = document.getElementById('form-feedback');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const message = document.getElementById('contact-message').value.trim();
+
+      formFeedback.classList.remove('hidden', 'text-rose-400', 'text-emerald-400');
+
+      if (!name || !email || !message) {
+        formFeedback.textContent = 'Please fill in all fields before submitting.';
+        formFeedback.classList.add('text-rose-400');
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        formFeedback.textContent = 'Please enter a valid email address.';
+        formFeedback.classList.add('text-rose-400');
+        return;
+      }
+
+      formFeedback.textContent = `Thanks, ${name}! Your message passed validation (demo mode — no real email was sent).`;
+      formFeedback.classList.add('text-emerald-400');
+      contactForm.reset();
+    });
+
+    // Initialize everything on load
+    window.addEventListener('load', () => {
+      applySiteConfig();
+      initObservers();
+      typeLoop();
+
+      const preloader = document.getElementById('preloader');
+      setTimeout(() => {
+        preloader.classList.add('hidden');
+      }, 350);
+    });
+  </script>
+</body>
+</html>
